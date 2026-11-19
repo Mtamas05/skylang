@@ -1,0 +1,53 @@
+/*
+ * SkyLang Teljes Autonóm Drónküldetés Példa
+ * Területfelmérés és fotódokumentáció geofence védelemmel
+ */
+
+// Küldetési konstansok és változók
+const CRUISE_ALT = 45m
+const SAFE_SPEED = 6mps
+const MIN_BATTERY = 25%
+
+let leg_length = 60m + 15m * 2
+let step_angle = 90deg
+
+// Biztonsági zóna és bázispozíció
+geofence(width: 400m, height: 400m, max_alt: 100m)
+home(lat: 46.5456, lon: 24.5625, alt: 320m)
+
+// Segédfüggvény egy ellenőrzőpont fotózásához
+func inspect_point(pause_time, turn_deg) {
+    hover pause_time
+    photo("ellenorzopont_kep")
+    turn turn_deg
+}
+
+// Küldetés indítása
+takeoff CRUISE_ALT
+
+if battery >= MIN_BATTERY {
+    forward leg_length speed SAFE_SPEED
+    inspect_point(2.5s, step_angle)
+
+    repeat 2 {
+        forward 40m speed 5mps
+        turn 90deg
+        photo()
+    }
+
+    waypoints [
+        (50m, 50m),
+        (100m, 50m),
+        (100m, -20m)
+    ]
+
+    up 10m
+    hover 3s
+    down 10m
+} else {
+    rth
+}
+
+// Visszatérés a bázisra és leszállás
+rth
+land

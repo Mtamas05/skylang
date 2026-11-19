@@ -1,0 +1,11 @@
+// Lexikális hibát bemutató SkyLang példa
+geofence(width: 300m, height: 300m, max_alt: 100m)
+
+let target_dist = 50m
+takeoff 30m
+
+// Lezáratlan karakterlánc literál:
+photo("hibas_cimke_lezaras_nelkul)
+
+forward target_dist
+land

@@ -1,0 +1,16 @@
+// Több szintaktikai hibát bemutató SkyLang példa (Panic-Mode Error Recovery)
+const MAX_HEIGHT 80m
+
+geofence(width: 300m, height: 300m, max_alt: 100m)
+takeoff 25m
+
+if battery > 20% {
+    forward 40m speed
+    turn 90deg
+}
+
+let speed_val = 5mps
+123 + 45
+
+hover 2s
+land

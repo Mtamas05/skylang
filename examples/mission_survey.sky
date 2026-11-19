@@ -1,0 +1,54 @@
+/*
+ * SkyLang Térképező (Lawnmower / Grid) Drónküldetés
+ * Teljes fotogrammetriai rácsrepülés akkumulátor-felügyelettel
+ */
+
+const SURVEY_ALT = 55m
+const CRUISE_SPEED = 8mps
+const STRIP_LEN = 120m
+const STRIP_STEP = 30m
+const SAFETY_BATT = 20%
+
+home(lat: 46.5456, lon: 24.5625, alt: 320m)
+geofence(width: 400m, height: 400m, max_alt: 120m)
+
+func capture_strip(strip_len, speed_val) {
+    forward strip_len speed speed_val
+    hover 1.5s
+    photo("sav_fotopont")
+}
+
+takeoff SURVEY_ALT
+
+// Kezdő sávra állás (+X keleti irányba állítva)
+waypoints [
+    (-80m, -60m),
+    (-60m, -60m)
+]
+
+// 3 sávos lawnmower (kígyózó) térképezés
+repeat 2 {
+    if battery < SAFETY_BATT {
+        rth
+    } else {
+        capture_strip(STRIP_LEN, CRUISE_SPEED)
+        turn 90deg
+        forward STRIP_STEP speed 5mps
+        turn 90deg
+        capture_strip(STRIP_LEN, CRUISE_SPEED)
+        turn -90deg
+        forward STRIP_STEP speed 5mps
+        turn -90deg
+    }
+}
+
+// Ellenőrző záró fotó a terület közepén
+waypoints [
+    (0m, 0m)
+]
+up 15m
+photo("osszesito_ortofoto")
+down 15m
+
+rth
+land

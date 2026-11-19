@@ -1,0 +1,23 @@
+// Több szemantikai és dimenzióhibát bemutató SkyLang példa
+const MAX_SPEED = 8mps
+geofence(width: 400m, height: 400m, max_alt: 100m)
+
+// 1. Hiba: Mozgás felszállás (takeoff) előtt
+forward 20m
+
+// 2. Hiba: Inkompatibilis dimenziók összeadása (DIST + ANGLE)
+let bad_expr = 40m + 90deg
+
+// 3. Hiba: Read-only telemetria-változó és konstans felülírása
+battery = 100%
+MAX_SPEED = 12mps
+
+// 4. Hiba: Statikus max_alt (100m) túllépése felszálláskor
+takeoff 150m
+
+// 5. Hiba: Inkompatibilis dimenziók összehasonlítása (PCT < DIST)
+if battery < 20m {
+    rth
+}
+
+land
